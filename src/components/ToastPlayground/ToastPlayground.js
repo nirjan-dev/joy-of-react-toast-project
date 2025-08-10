@@ -1,6 +1,7 @@
 import React from 'react';
 
 import Button from '../Button';
+import Toast from '../Toast';
 
 import styles from './ToastPlayground.module.css';
 
@@ -9,6 +10,7 @@ const VARIANT_OPTIONS = ['notice', 'warning', 'success', 'error'];
 function ToastPlayground() {
   const [message, setMessage] = React.useState('')
   const [selectedVariant, setSelectedVariant] = React.useState(VARIANT_OPTIONS[0])
+  const [isToastShown, setIsToastShown] = React.useState(false)
 
   return (
     <div className={styles.wrapper}>
@@ -16,6 +18,11 @@ function ToastPlayground() {
         <img alt="Cute toast mascot" src="/toast.png" />
         <h1>Toast Playground</h1>
       </header>
+
+
+      <Toast isShown={isToastShown} onCloseClick={() => setIsToastShown(false)} variant={selectedVariant}>
+        {message}
+      </Toast>
 
       <div className={styles.controlsWrapper}>
         <div className={styles.row}>
@@ -61,9 +68,7 @@ function ToastPlayground() {
           >
             <Button
               onClick={
-                () => {
-                  window.alert(`${selectedVariant} - ${message}`)
-                }
+                () => setIsToastShown(true)
               }
             >Pop Toast!</Button>
           </div>
