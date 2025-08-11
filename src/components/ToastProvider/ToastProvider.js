@@ -18,11 +18,16 @@ function ToastProvider({children}) {
     setToastMessages(updatedToastMessages)
   }
 
+  function resetToasts(){
+    setToastMessages([])
+  }
+
   return (
     <ToastContext.Provider value={{
    toastMessages,
    addNewToast,
-   removeToast
+   removeToast,
+   resetToasts
   }}>{children}</ToastContext.Provider>
   );
 }
