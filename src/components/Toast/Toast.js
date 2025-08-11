@@ -18,11 +18,11 @@ const ICONS_BY_VARIANT = {
   error: AlertOctagon,
 };
 
-function Toast({children, variant = 'notice', isShown, onCloseClick}) {
+function Toast({children, variant = 'notice', onCloseClick}) {
   const Icon = ICONS_BY_VARIANT[variant]
 
 
-  return isShown && (
+  return (
     <div className={`${styles.toast} ${styles[variant]}`}>
       <div className={styles.iconContainer}>
         <Icon size={24} />
