@@ -10,6 +10,7 @@ import {
 import VisuallyHidden from '../VisuallyHidden';
 
 import styles from './Toast.module.css';
+import { ToastContext } from '../ToastProvider';
 
 const ICONS_BY_VARIANT = {
   notice: Info,
@@ -18,7 +19,8 @@ const ICONS_BY_VARIANT = {
   error: AlertOctagon,
 };
 
-function Toast({children, variant = 'notice', onCloseClick}) {
+function Toast({children, variant = 'notice', onCloseClick, id}) {
+  const {removeToast} = React.useContext(ToastContext)
   const Icon = ICONS_BY_VARIANT[variant]
 
 
@@ -30,7 +32,7 @@ function Toast({children, variant = 'notice', onCloseClick}) {
       <p className={styles.content}>
         {children}
       </p>
-      <button className={styles.closeButton} onClick={onCloseClick}>
+      <button className={styles.closeButton} onClick={() => removeToast(id)}>
         <X size={24} />
         <VisuallyHidden>Dismiss message</VisuallyHidden>
       </button>

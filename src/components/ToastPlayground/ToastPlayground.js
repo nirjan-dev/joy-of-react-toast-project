@@ -4,26 +4,17 @@ import Button from '../Button';
 
 import styles from './ToastPlayground.module.css';
 import ToastShelf from '../ToastShelf';
+import { ToastContext } from '../ToastProvider';
 
 const VARIANT_OPTIONS = ['notice', 'warning', 'success', 'error'];
 
 function ToastPlayground() {
   const [message, setMessage] = React.useState('')
-  const [toastMessages, setToastMessages] = React.useState([])
   const [selectedVariant, setSelectedVariant] = React.useState(VARIANT_OPTIONS[0])
+  const {
+      addNewToast,
+  } = React.useContext(ToastContext)
 
-  function addNewToast(toast){
-    const newToastWithId = {
-      ...toast,
-      id: crypto.randomUUID()
-    }
-    setToastMessages([...toastMessages, newToastWithId])
-  }
-
-  function removeToast(id){
-    const updatedToastMessages = toastMessages.filter(toast => toast.id !== id)
-    setToastMessages(updatedToastMessages)
-  }
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -38,11 +29,7 @@ function ToastPlayground() {
         <img alt="Cute toast mascot" src="/toast.png" />
         <h1>Toast Playground</h1>
       </header>
-
-
-
-
-      <ToastShelf toasts={toastMessages} handleAddToast={addNewToast} handleRemoveToast={removeToast} />
+      <ToastShelf handleAddToast={addNewToast} />
 
       <form className={styles.controlsWrapper} onSubmit={handleSubmit}>
         <div className={styles.row}>

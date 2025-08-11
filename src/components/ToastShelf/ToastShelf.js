@@ -2,13 +2,15 @@ import React from 'react';
 
 import Toast from '../Toast';
 import styles from './ToastShelf.module.css';
+import { ToastContext } from '../ToastProvider';
 
-function ToastShelf({toasts, handleAddToast, handleRemoveToast}) {
+function ToastShelf() {
+  const {toastMessages} = React.useContext(ToastContext)
   return (
     <ol className={styles.wrapper}>
-      {toasts.map(({message, id, variant}) => (
+      {toastMessages.map(({message, id, variant}) => (
         <li key={id} className={styles.toastWrapper}>
-          <Toast variant={variant} onCloseClick={() => handleRemoveToast(id)}>
+          <Toast variant={variant} id={id}>
             {message}
           </Toast>
         </li>
